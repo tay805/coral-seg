@@ -1,0 +1,20 @@
+{
+  "NVIDIA A100-SXM4-40GB": {
+    "unetr": {
+      "s_per_step": 0.1504268765449524,
+      "train_peak_mem_gb": 6.746331136
+    },
+    "unet3d": {
+      "s_per_step": 0.02264552116394043,
+      "train_peak_mem_gb": 1.280597504
+    },
+    "segresnet": {
+      "s_per_step": 0.055512213706970216,
+      "train_peak_mem_gb": 2.960825856
+    },
+    "swinunetr": {
+      "s_per_step": 0.21684786081314086,
+      "train_peak_mem_gb": 5.987705856
+    }
+  }
+}

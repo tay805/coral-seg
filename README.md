@@ -110,10 +110,19 @@ Run the notebook from the top with *Runtime > Run all*. Every training run, eval
 
 | File | Content |
 |---|---|
+| `results/test_<run>.csv` | Per-case Dice, HD95, volumes, inference time and peak GPU memory of each training run on the primary test set (section 11) |
+| `results/throughput.json` | Training time per step and training peak GPU memory per network (section 12) |
 | `results/benchmark_table.csv` | Four networks and two UNETR ablation runs on the primary test set: parameters, epochs, best validation Dice, training throughput, estimated GPU hours, peak memory, inference time, Dice and HD95 (mean and SD) |
+| `results/wilcoxon_vs_unetr.csv` | Paired Wilcoxon tests of each run against UNETR with Holm correction (section 12) |
+| `results/ablation_table.csv` | UNETR augmentation ablation (section 13) |
 | `results/fw_val_weights.csv` | Per-case validation Dice for every SegResNet weight (step 15b) |
 | `results/fw_val_cleanup.csv` | Per-case validation Dice and HD95 for every fragment threshold (step 15c) |
+| `results/fw_config.json` | The frozen CoRAL-Seg configuration selected on the validation cases (step 15c) |
+| `results/fw_test.csv` | Per-case results of every ablation variant and of CoRAL-Seg on the primary test set (step 15d) |
 | `results/fw_main_table.csv` | CoRAL-Seg and the four networks on the primary test set |
+| `results/fw_ablation_table.csv` | Component ablation of CoRAL-Seg on the primary test set (step 15e) |
+| `results/fw_wilcoxon.csv` | Paired Wilcoxon tests of CoRAL-Seg against the four networks with Holm correction (step 15e) |
+| `results/fw_postprocessing_wilcoxon.csv` | Paired tests of CoRAL-Seg against the ensemble without post-processing (step 15e) |
 | `results/ext_test.csv` | Per-case metrics of all seven methods on the extended test set |
 | `results/ext_summary.csv` | Mean and SD of every metric per method on the extended test set |
 | `results/ext_wilcoxon.csv` | Paired comparisons of CoRAL-Seg with every method: mean and median difference, 95% bootstrap CI, rank-biserial correlation, p-value and Holm-corrected p-value |

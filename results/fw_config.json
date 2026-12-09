@@ -1,0 +1,17 @@
+{
+  "name": "CoRAL-Seg",
+  "models": [
+    "segresnet",
+    "swinunetr"
+  ],
+  "segresnet_weight": {
+    "tc": 0.75,
+    "wt": 0.25,
+    "et": 0.5
+  },
+  "consistency": "ET in TC in WT",
+  "min_wt_component_voxels": 100,
+  "threshold": 0.5,
+  "tuned_on_validation_cases": 120,
+  "dice_tolerance": 0.001
+}
