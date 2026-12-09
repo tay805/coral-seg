@@ -110,6 +110,12 @@ Run the notebook from the top with *Runtime > Run all*. Every training run, eval
 
 | File | Content |
 |---|---|
+| `results/training_history.json` | Training loss and validation Dice per epoch of the UNETR run (section 9) |
+| `results/unetr_test_summary.csv` | Mean, SD and count of the UNETR test metrics (section 11) |
+| `results/failure_worst_cases.csv`, `results/failure_volume_correlation.csv` | Worst test cases per region and Spearman correlation of Dice with tumor volume for UNETR (section 14) |
+| `results/failure_worst_cases_coralseg.csv`, `results/failure_volume_correlation_coralseg.csv` | The same failure analysis for CoRAL-Seg, as reported in the paper |
+| `results/fw_val_weight_table.csv`, `results/fw_val_cleanup_table.csv` | Mean validation results per SegResNet weight and per fragment threshold used to select the CoRAL-Seg configuration (steps 15b and 15c) |
+| `results/ext_test_ids.json` | Case IDs of the extended test set before the three unreadable cases were excluded (section 16) |
 | `results/test_<run>.csv` | Per-case Dice, HD95, volumes, inference time and peak GPU memory of each training run on the primary test set (section 11) |
 | `results/throughput.json` | Training time per step and training peak GPU memory per network (section 12) |
 | `results/benchmark_table.csv` | Four networks and two UNETR ablation runs on the primary test set: parameters, epochs, best validation Dice, training throughput, estimated GPU hours, peak memory, inference time, Dice and HD95 (mean and SD) |
