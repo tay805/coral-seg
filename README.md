@@ -106,6 +106,19 @@ Run the notebook from the top with *Runtime > Run all*. Every training run, eval
 * **16b. Inference and per-case metrics.** Extracts all of part 2 to the local disk and evaluates seven methods per case: the four networks, an equal-weight average of SegResNet and SwinUNETR, the region-weighted ensemble without post-processing, and CoRAL-Seg. For every case and method it records Dice, HD95, sensitivity, precision and volumetric similarity for TC, WT and ET, the volumes, the preprocessing, inference and post-processing times and the peak GPU memory (`results/ext_test.csv`). Cases whose files cannot be read are listed in `results/ext_test_skipped.json`.
 * **16c. Summary and statistics.** Computes the summary per method, paired Wilcoxon signed-rank tests of CoRAL-Seg against every other method with Holm correction, 95% bootstrap confidence intervals of the mean difference (2000 resamples), the matched-pairs rank-biserial correlation, a patient-level check, Dice by tumor volume and the timing summary.
 
+## Trained checkpoints
+
+The weights of the four trained networks are available in the release [v1.0](https://github.com/tay805/coral-seg/releases/tag/v1.0). They are the checkpoints with the highest validation mean Dice, saved as PyTorch state dictionaries, and are the files used for all reported test results.
+
+| File | Network | Notebook path |
+|---|---|---|
+| `unetr.pth` | UNETR | `work/best_metric_model.pth` |
+| `swinunetr.pth` | SwinUNETR | `work/runs/swinunetr/best_model.pth` |
+| `unetr3d.pth` | 3D U-Net | `work/runs/unet3d/best_model.pth` |
+| `segresnet.pth` | SegResNet | `work/runs/segresnet/best_model.pth` |
+
+To evaluate without training, place each file at its notebook path and run the notebook: finished training runs are detected and skipped. A file can also be loaded directly with `net = build_model(arch); net.load_state_dict(torch.load(path, map_location=device))`, where `build_model` is defined in section 8.
+
 ## Results files
 
 | File | Content |
