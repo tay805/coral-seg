@@ -117,7 +117,7 @@ The weights of the four trained networks are available in the release [v1.0](htt
 | `unetr3d.pth` | 3D U-Net | `work/runs/unet3d/best_model.pth` |
 | `segresnet.pth` | SegResNet | `work/runs/segresnet/best_model.pth` |
 
-To evaluate without training, place each file at its notebook path and set `RUNS_TO_TRAIN = []` in section 1b, so that no network is trained, then run the notebook. A file can also be loaded directly with `net = build_model(arch); net.load_state_dict(torch.load(path, map_location=device))`, where `build_model` is defined in section 8.
+To evaluate without training, place each file at its notebook path, create an empty file `training_done.txt` in the same folder (the notebook uses it to mark a finished training run), and set `RUNS_TO_TRAIN = []` in section 1b. Sections 10, 11, 14, 15 and 16 then run with the released weights. Sections 9, 12 and 13 also need the training logs, which are only produced by training. A file can also be loaded directly with `net = build_model(arch); net.load_state_dict(torch.load(path, map_location=device))`, where `build_model` is defined in section 8.
 
 ## Results files
 
